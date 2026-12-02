@@ -1,12 +1,12 @@
 # WordRust
 
-WordPress-compatible CMS yang dibangun ulang dengan Rust: [axum](https://github.com/tokio-rs/axum) untuk HTTP/API, [Leptos](https://leptos.dev) untuk SSR + hidrasi, dan PostgreSQL sebagai database.
+CMS yang dibangun dengan Rust: [axum](https://github.com/tokio-rs/axum) untuk HTTP/API, [Leptos](https://leptos.dev) untuk SSR + hidrasi, dan PostgreSQL sebagai database.
 
-WordRust mengikuti struktur serta perilaku WordPress — tabel `wp_*`, konsep post/page/term/comment, capability pengguna, REST API `/wp-json/wp/v2/*` — tetapi seluruh kode ditulis ulang di Rust. Tujuannya bukan menerjemahkan PHP baris per baris, melainkan menghadirkan model konten WordPress dengan keamanan tipe, performa, dan ekosistem Rust.
+WordRust menyediakan model konten yang sudah dikenal — post, page, taksonomi, komentar, pengguna dengan peran, dan REST API — dengan implementasi baru di Rust. Tujuannya bukan meniru CMS lama baris per baris, melainkan membangun CMS yang cepat, aman, dan type-safe dari fondasi.
 
 ## Status
 
-Tahap perencanaan. Implementasi dikerjakan bertahap per fase; repositori kode utama dipublikasikan di organisasi ini setelah fondasi tersedia.
+Fase 1 (fondasi) selesai: skema inti, pool `sqlx`, auth sesi cookie, dan halaman SSR beranda/detail/login/admin. Repositori kode utama segera tersedia di organisasi ini.
 
 ## Fitur yang Ditargetkan
 
@@ -16,9 +16,9 @@ Tahap perencanaan. Implementasi dikerjakan bertahap per fase; repositori kode ut
 - Komentar: bertingkat, moderasi, notifikasi email.
 - Pengguna & peran: subscriber, contributor, author, editor, administrator.
 - Tema & menu: registry tema, hierarki template, menu navigasi, widget.
-- REST API paritas `/wp-json/wp/v2/*`.
+- REST API `/api/v1/*`.
 - Sistem plugin sebagai registry hook `action`/`filter` untuk modul Rust.
-- Multisite dan importer dari WordPress.
+- Multisite dan importer konten dari CMS lain.
 
 ## Stack
 
@@ -33,6 +33,6 @@ Tahap perencanaan. Implementasi dikerjakan bertahap per fase; repositori kode ut
 
 ## Batasan yang Diakui
 
-- Paritas penuh dengan WordPress inti dikerjakan bertahap, tidak sekaligus.
-- Plugin dan tema WordPress berupa kode PHP yang di-`include`; Rust tidak dapat memuatnya. Padanannya adalah registry hook untuk modul Rust dan tema sebagai template Leptos.
-- Skema memakai nama kolom WordPress agar impor dari WordPress tetap mudah.
+- Cakupan CMS penuh besar; dikerjakan bertahap per fase, bukan sekaligus.
+- Plugin adalah modul Rust yang terdaftar saat start, tema adalah kumpulan template Leptos. Tidak ada pemuatan kode dinamis.
+- Skema `wr_*` dibuat sederhana agar impor dari CMS lain mudah.
