@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WordRust/.github/main/profile/logo.png" alt="WordRust" width="200">
+</p>
+
 # WordRust
 
 CMS yang dibangun dengan Rust: [axum](https://github.com/tokio-rs/axum) untuk HTTP/API, [Leptos](https://leptos.dev) untuk SSR + hidrasi, dan PostgreSQL sebagai database.
